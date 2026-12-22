@@ -94,7 +94,7 @@ export HISTFILESIZE=
 export HISTTIMEFORMAT="[%F %T] "
 
 # force flush to history file after every command
-PROMPT_COMMAND="history -a; $PROMPT_COMMAND"
+export -n PROMPT_COMMAND="history -a; $PROMPT_COMMAND"
 
 # set history file to a new location to prevent sessions that don't respect settings above from truncating
 export HISTFILE=~/.bash_eternal_history
