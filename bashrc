@@ -66,7 +66,7 @@ if type wezterm > /dev/null 2>&1; then
   eval "$(wezterm shell-completion --shell=bash)"
 fi
 
-if type devenv > /dev/null 2>&1; then
+if command -v devenv >/dev/null && ! declare -F _devenv_hook >/dev/null; then
   eval "$(devenv hook bash)"
 fi
 
@@ -94,7 +94,7 @@ export HISTFILESIZE=
 export HISTTIMEFORMAT="[%F %T] "
 
 # force flush to history file after every command
-export PROMPT_COMMAND="history -a; $PROMPT_COMMAND"
+export -n PROMPT_COMMAND="history -a; $PROMPT_COMMAND"
 
 # set history file to a new location to prevent sessions that don't respect settings above from truncating
 export HISTFILE=~/.bash_eternal_history
