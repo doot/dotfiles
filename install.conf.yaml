@@ -140,6 +140,10 @@
     ~/.config/ruff:
       path: config/ruff
       create: true
+    ~/.config/glow/glow.yml:
+      path: config/glow/glow.yml
+      create: true
+      backup: true
     ~/.config/wezterm:
       path: config/wezterm
       create: true
