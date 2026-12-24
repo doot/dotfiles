@@ -140,14 +140,16 @@
     ~/.config/ruff:
       path: config/ruff
       create: true
+    # A symlinked parent can make Dotbot back up the source file itself.
     ~/.config/glow/glow.yml: &glow
+      if: '! test "$HOME/.config/glow/glow.yml" -ef config/glow/glow.yml'
       path: config/glow/glow.yml
       create: true
       backup: true
       relink: true
     ~/Library/Preferences/glow/glow.yml:
       !!merge <<: *glow
-      if: 'test "$(uname -s)" = Darwin'
+      if: 'test "$(uname -s)" = Darwin && ! test "$HOME/Library/Preferences/glow/glow.yml" -ef config/glow/glow.yml'
     ~/.config/wezterm:
       path: config/wezterm
       create: true
