@@ -1,5 +1,5 @@
 ---
-- clean: ['~']
+- clean: ["~"]
 # work specific files
 - link:
     ~/.Brewfile:
@@ -140,10 +140,14 @@
     ~/.config/ruff:
       path: config/ruff
       create: true
-    ~/.config/glow/glow.yml:
+    ~/.config/glow/glow.yml: &glow
       path: config/glow/glow.yml
       create: true
       backup: true
+      relink: true
+    ~/Library/Preferences/glow/glow.yml:
+      !!merge <<: *glow
+      if: 'test "$(uname -s)" = Darwin'
     ~/.config/wezterm:
       path: config/wezterm
       create: true
@@ -158,7 +162,7 @@
     #     stderr:         true
     #     stdin:          true
 
-    # May no longer be necesssary, now that submodules are periodically updated by github actions
+    # May no longer be necessary, now that submodules are periodically updated by github actions
     # -
     #     description:    "Updating/installing submodules"
     #     command:        "git submodule update --init --remote --recursive --merge"
