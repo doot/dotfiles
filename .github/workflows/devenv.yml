@@ -18,7 +18,7 @@ jobs:
           name: devenv
       - name: Install the devenv CLI at the locked module revision
         run: |
-          rev=$(jq -er '.nodes as $n | $n[$n[.root].inputs.devenv].locked.rev' devenv.lock)
+          rev=$(jq -er '.nodes as $n | $n[.root].inputs["devenv-base"] | $n[.].inputs.devenv | $n[.].locked.rev' devenv.lock)
           nix profile install "github:cachix/devenv/$rev#devenv"
       - name: Build the devenv shell and run any pre-commit hooks
         run: devenv test
